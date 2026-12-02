@@ -51,29 +51,64 @@
 	// Number of days to keep log files before deletion on plugin startup (0 = keep forever, default 30 days).
 	"logRetentionDays"					"30"
 
-	// Whether to record run replays on non-global maps (0 = disable to save disk space, default 1).
-	"recordNonGlobalRuns"				"true"
+	// Replay recording and storage.
+	"replays"
+	{
+		// Whether to record run replays on non-global maps.
+		"recordNonGlobalRuns"		"true"
 
-	// Maximum amount of manually saved replays allowed per player (0 = disable manual saves).
-	"maxManualReplays"					"2"
+		// Maximum amount of manually saved replays per player (0 = disable manual saves).
+		"maxManualSaves"			"2"
 
-	// Maximum amount of run replays to keep per category (top N by time + top N by time with 0 teleports, 0 = keep none).
-	"maxRunReplaysPerGroup"				"2"
+		// Number of days to keep downloaded replays before deletion (0 = keep forever).
+		"downloadRetentionDays"		"7"
 
-	// Maximum amount of jump replays to keep per category (top N by block distance + top N by distance, 0 = keep none).
-	"maxJumpReplaysPerCategory"			"2"
+		// Replays kept on this server's disk if there is no store (see docs/replay-retention.md).
+		// With a database only the replays it references are kept.
+		"disk"
+		{
+			// Maximum amount of run replays per player, course and mode (top N by time + top N by time with 0 teleports, minimum 1).
+			"maxRunsPerGroup"				"3"
+
+			// Maximum amount of jump replays per player, jump type and mode (top N by distance + top N block jumps by block).
+			// Only used without a database because the jump top's maxJumpstatsPerCategory decides with one.
+			"maxJumpsPerCategory"			"50"
+
+			// Number of minutes to keep archived replays before deletion (0 = at the next scan).
+			"archiveRetentionMinutes"		"1440"
+
+			// Whether to delete a global run's replay once the API has it.
+			"deleteGlobalRunsAfterUpload"	"false"
+		}
+
+		// Uncomment to upload every replay to an HTTP store (see docs/replay-store.md).
+		// New replays then stay on this server only until they're uploaded.
+		// Replays already on disk are left for you to move.
+		// The plugin never deletes anything from the store.
+		"store"
+		{
+			// Where replays are uploaded with PUT ({id} = replay UUID, {map} = map name).
+			"uploadUrl"		"https://replays.femboykz.com/replays/{id}"
+
+			// Where replays are downloaded with GET and checked with HEAD (same placeholders).
+			"downloadUrl"	"https://replays.femboykz.com/replays/{id}"
+
+			// Optional search endpoint that lets !replays and menus list stored replays.
+			"queryUrl"		"https://replays.femboykz.com/replays"
+
+			// Value of the Authorization header (e.g. "Basic a3o6c2VjcmV0").
+			"auth"			""
+
+			// Whether to also upload global runs the API already has (false = only when the API upload fails).
+			"includeGlobal"	"true"
+		}
+	}
 
 	// Lowest distance tier a jump needs to be saved in the database (1 = meh, 2 = impressive, 3 = perfect, 4 = godlike, 5 = ownage, 6 = wrecker).
 	"jumpstatsMinSaveTier"				"3"
 
 	// Maximum amount of saved jumps per player, jump type and mode (top N by distance + top N block jumps by block).
 	"maxJumpstatsPerCategory"			"50"
-
-	// Number of minutes to keep archived replays before deletion (0 = delete immediately after upload, default 48 hours).
-	"archiveRetentionMinutes"			"1440"
-
-	// Number of days to keep replays downloaded from the API before deletion (0 = keep forever, default 7 days).
-	"downloadedReplayRetentionDays"		"7"
 
 	// Default FOV for players.
 	"defaultFOV"						"90"
@@ -97,7 +132,7 @@
 
 		// MySQL connections only, optional.
 		//"timeout"			"60"
-		"port"				"6033"
+		"port"				"3066"
 	}
 
 	"apiUrl"	"https://api.cs2kz.org"
