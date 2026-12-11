@@ -126,3 +126,4 @@ STEAM_1:1:122791557 ; some 69 acc
 STEAM_1:1:503681620 ; idk
 STEAM_1:0:151242754 ; break.
 STEAM_1:0:69438430 ; greende
+STEAM_1:0:752647305 ; ruble - quaki friend
